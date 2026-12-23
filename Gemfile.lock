@@ -103,9 +103,9 @@ GEM
     parser (3.3.14.0)
       ast (~> 2.4.1)
       racc
-    prism (2.2.0-arm64-darwin)
-    prism (2.2.0-x64-mingw-ucrt)
-    prism (2.2.0-x86_64-linux-gnu)
+    prism (2.3.0-arm64-darwin)
+    prism (2.3.0-x64-mingw-ucrt)
+    prism (2.3.0-x86_64-linux-gnu)
     public_suffix (7.1.0)
     racc (1.8.1)
     rainbow (3.1.1)
@@ -114,7 +114,7 @@ GEM
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.1.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
