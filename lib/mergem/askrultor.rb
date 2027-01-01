@@ -31,7 +31,12 @@ class Mergem::AskRultor
       @loog.debug("#{title} was already discussed by @#{user}")
       return true
     end
-    checks = @api.check_runs_for_ref(repo, @api.pull_request(repo, num)[:head][:sha])[:check_runs]
+    sha = @api.pull_request(repo, num)[:head][:sha]
+    unless successful?(repo, sha)
+      @loog.debug("Commit status at #{title} is not successful, let's try to merge later")
+      return false
+    end
+    checks = @api.check_runs_for_ref(repo, sha)[:check_runs]
     checks.each do |check|
       if check[:status] != 'completed'
         @loog.debug("Check #{check[:id]} at #{title} is still running, let's try to merge later")
@@ -50,5 +55,12 @@ class Mergem::AskRultor
     @api.add_comment(repo, num, msg)
     @loog.info("Comment added to #{title}")
     true
+  end
+
+  private
+
+  def successful?(repo, sha)
+    status = @api.combined_status(repo, sha)
+    status[:statuses].empty? || status[:state] == 'success'
   end
 end
